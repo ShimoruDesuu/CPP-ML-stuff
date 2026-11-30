@@ -14,16 +14,18 @@ int positive(VectorXd x, VectorXd th, double th0){
         return sign(signed_dist(x, th, th0));
 }
 
-hw1_4::data << 1, 1, 2, 1, 2,
-	       2, 3, 1,-1,-1;
+hw1_4::hw1_4(){
+	data << 1, 1, 2, 1, 2,
+		2, 3, 1,-1,-1;
 
-hw1_4::labels << -1,
-		 -1,
-		  1,
-		  1,
-		  1;
+	labels << -1,
+		  -1,
+		   1,
+		   1,
+		   1;
 
-hw1_4::th << 1, 1;
-hw1_4::th0 = -2;
+	th << 1, 1;
+	th0 = -2;
 
-hw1_4::A = (hw1_4::th.transpose() * hw1_4::data + hw1_4::th0).unaryExpr(positive);
+	A = (th.transpose() * data + th0).unaryExpr(positive);
+}
