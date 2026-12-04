@@ -13,13 +13,3 @@ class LinearClassifier {
 	}
 };
 
-int main(){
-	MatrixXd theta = MatrixXd::Random(2,1);
-	MatrixXd theta_0 = MatrixXd::Random(1,1);
-	MatrixXd x(2,1);
-	x << 1, 1;
-
-	LinearClassifier lc(theta, theta_0);
-
-	std::cout << lc.hypothesis(x) << std::endl;
-}
